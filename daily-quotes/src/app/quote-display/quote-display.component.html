@@ -8,4 +8,15 @@
         <blockquote class="quote-text">"{{ quote.text }}"</blockquote>
         <div class="quote-author">- {{ quote.author }}</div>
     </div>
+
+    <div class="stats-section">
+        <div class="stat-item">
+            <span class="stat-label">Active Users (Est):</span>
+            <span class="stat-value">{{ activeUsers }}</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Requests/Sec:</span>
+            <span class="stat-value">{{ requestsPerSecond }}</span>
+        </div>
+    </div>
 </div>
