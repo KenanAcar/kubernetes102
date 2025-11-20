@@ -1,0 +1,11 @@
+<div class="container">
+    <div class="time-section">
+        <div class="time">{{ currentDate | date:'mediumTime' }}</div>
+        <div class="date">{{ currentDate | date:'fullDate' }}</div>
+    </div>
+
+    <div class="quote-section">
+        <blockquote class="quote-text">"{{ quote.text }}"</blockquote>
+        <div class="quote-author">- {{ quote.author }}</div>
+    </div>
+</div>
