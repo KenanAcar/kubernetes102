@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { io } from 'socket.io-client';
 
 @Component({
   selector: 'app-quote-display',
@@ -11,7 +12,10 @@ import { CommonModule } from '@angular/common';
 export class QuoteDisplayComponent implements OnInit, OnDestroy {
   currentDate: Date = new Date();
   quote: { text: string; author: string } = { text: '', author: '' };
+  activeUsers: number = 0;
+  requestsPerSecond: number = 0;
   private timerId: any;
+  private socket: any;
 
   private quotes = [
     { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
@@ -23,18 +27,30 @@ export class QuoteDisplayComponent implements OnInit, OnDestroy {
     { text: "Get busy living or get busy dying.", author: "Stephen King" },
     { text: "You only live once, but if you do it right, once is enough.", author: "Mae West" },
     { text: "Many of life's failures are people who did not realize how close they were to success when they gave up.", author: "Thomas A. Edison" },
-    { text: "If you want to live a happy life, tie it to a goal, not to people or things.", author: "Albert Einstein" } 
+    { text: "If you want to live a happy life, tie it to a goal, not to people or things.", author: "Albert Einstein" }
   ];
 
   ngOnInit(): void {
     this.updateTime();
     this.setRandomQuote();
     this.timerId = setInterval(() => this.updateTime(), 1000);
+
+    // Connect to Socket.io
+    // In production (k8s), the socket server is the same origin
+    this.socket = io();
+
+    this.socket.on('stats', (data: any) => {
+      this.activeUsers = data.activeUsers;
+      this.requestsPerSecond = data.requestsPerSecond;
+    });
   }
 
   ngOnDestroy(): void {
     if (this.timerId) {
       clearInterval(this.timerId);
+    }
+    if (this.socket) {
+      this.socket.disconnect();
     }
   }
 
